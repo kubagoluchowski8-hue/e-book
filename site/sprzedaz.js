@@ -1,8 +1,5 @@
-// Po skonfigurowaniu produktu w Naffy lub Easycart uzupełnij wszystkie pola.
 export const sprzedaz = {
-  linkKoszyka: "",
-  cenaPLN: null,
-  dostawa: "",
+  linkKoszyka: "https://www.naffy.io/andrzej-kielk/budzet-weselny-bez-niespodzianek-jak-zaplanowac-wszystkie-wydatki-i-nie-przekroczyc-zalozonej-kwoty-rtn",
   daneSprzedawcy: "",
   email: "",
   regulamin: "",

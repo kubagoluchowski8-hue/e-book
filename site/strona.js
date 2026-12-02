@@ -23,14 +23,6 @@ const legal = [
   ["konsument", httpsUrl(sprzedaz.prawaKonsumenta), "Prawa konsumenta"],
 ];
 const validEmail = /^[^\s@:?#]+@[^\s@:?#]+\.[^\s@:?#]+$/.test(sprzedaz.email);
-const validPrice = Number.isFinite(sprzedaz.cenaPLN) && sprzedaz.cenaPLN >= 0.01;
-
-if (validPrice) {
-  document.getElementById("cena").textContent = new Intl.NumberFormat("pl-PL", {
-    style: "currency",
-    currency: "PLN",
-  }).format(sprzedaz.cenaPLN);
-}
 if (sprzedaz.daneSprzedawcy.trim()) {
   document.getElementById("sprzedawca").textContent = sprzedaz.daneSprzedawcy;
 }
@@ -41,15 +33,10 @@ for (const [id, url, label] of legal) {
   if (url) setLink(id, url, label);
 }
 
-const offerButton = document.getElementById("checkout");
-const purchaseNote = document.getElementById("informacja-zakup");
-const delivery = sprzedaz.dostawa.trim();
-if (checkout && validPrice && delivery && sprzedaz.daneSprzedawcy.trim() && validEmail && legal.every(([, url]) => url)) {
-  offerButton.href = checkout;
-  purchaseNote.textContent = delivery;
-  document.getElementById("dostawa").textContent = delivery;
-} else {
-  offerButton.addEventListener("click", () => purchaseNote.focus({ preventScroll: true }));
+if (checkout) {
+  for (const link of document.querySelectorAll("[data-buy]")) {
+    link.href = checkout;
+  }
 }
 
 const preview = document.getElementById("podglad-strony");

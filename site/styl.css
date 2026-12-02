@@ -92,8 +92,6 @@ h1 em { display: block; }
 .offer-visual { min-height: 365px; display: grid; place-items: center; background: radial-gradient(ellipse at center, #646959 0%, #3b4135 65%); }
 .offer-visual .device { width: min(55%, 205px); }
 .price { margin-block: 18px 13px; font: 1.45rem var(--serif); }
-.purchase-note { margin-top: 13px; font-size: .89rem; }
-.purchase-note:target { outline: 1px solid #e8dfce; outline-offset: 4px; }
 .faq { align-items: start; grid-template-columns: .7fr 1.3fr; }
 details { border-top: 1px solid var(--line); }
 details:last-child { border-bottom: 1px solid var(--line); }
