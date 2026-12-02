@@ -101,10 +101,7 @@ summary::after { content: "+"; color: var(--olive); font-size: 1.3rem; line-heig
 details[open] summary::after { content: "−"; }
 details p { padding-bottom: 16px; color: var(--quiet); }
 .footer { background: var(--sand); border-top: 1px solid var(--line); }
-.footer-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: start; gap: 22px; padding-block: 34px; }
-.footer h2 { font: 700 .88rem system-ui, sans-serif; margin-bottom: 8px; }
-.footer p, .footer li { font-size: .83rem; color: var(--quiet); }
-.footer ul { padding: 0; list-style: none; }
+.footer-grid { padding-block: 34px; }
 dialog { width: min(740px, calc(100% - 24px)); max-height: 92vh; padding: 0; border: 1px solid var(--line); color: var(--ink); background: var(--paper); }
 dialog::backdrop { background: #181a16c7; }
 .dialog-bar { position: sticky; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; background: var(--paper); border-bottom: 1px solid var(--line); }
@@ -133,7 +130,6 @@ dialog::backdrop { background: #181a16c7; }
   .sample-caption { padding: 9px; font-size: .86rem; }
   .sample-paper { padding: 12px 10px 0; }
   .contents { grid-template-columns: 1fr; gap: 18px; }
-  .footer-grid { grid-template-columns: 1fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

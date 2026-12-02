@@ -9,30 +9,7 @@ function httpsUrl(value) {
   }
 }
 
-function setLink(id, url, label) {
-  const link = document.createElement("a");
-  link.href = url;
-  link.textContent = label;
-  document.getElementById(id).replaceChildren(link);
-}
-
 const checkout = httpsUrl(sprzedaz.linkKoszyka);
-const legal = [
-  ["regulamin", httpsUrl(sprzedaz.regulamin), "Regulamin sklepu"],
-  ["prywatnosc", httpsUrl(sprzedaz.politykaPrywatnosci), "Polityka prywatności"],
-  ["konsument", httpsUrl(sprzedaz.prawaKonsumenta), "Prawa konsumenta"],
-];
-const validEmail = /^[^\s@:?#]+@[^\s@:?#]+\.[^\s@:?#]+$/.test(sprzedaz.email);
-if (sprzedaz.daneSprzedawcy.trim()) {
-  document.getElementById("sprzedawca").textContent = sprzedaz.daneSprzedawcy;
-}
-if (validEmail) {
-  setLink("kontakt", "mailto:" + sprzedaz.email, sprzedaz.email);
-}
-for (const [id, url, label] of legal) {
-  if (url) setLink(id, url, label);
-}
-
 if (checkout) {
   for (const link of document.querySelectorAll("[data-buy]")) {
     link.href = checkout;
